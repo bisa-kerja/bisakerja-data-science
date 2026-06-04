@@ -25,7 +25,8 @@ env/
 *.log
 
 # Data (exclude raw & external large datasets)
-data/raw/
+data/raw/*
+!data/raw/README.md
 data/external/
 
 # Model artifacts (exclude large binaries)

@@ -8,9 +8,9 @@ Dokumen ini menjelaskan proses data wrangling secara formal untuk proyek BisaKer
 
 ### Ukuran data sebelum dan sesudah wrangling
 - Raw job dataset: 3,883 baris x 126 kolom
-- Processed tech job dataset: 1,679 baris x 34 kolom
-- Processed training-ready dataset: 1,678 baris x 34 kolom
-- Processed non-tech dataset: 1,395 baris x 31 kolom
+- Processed tech job dataset: 1,679 baris x 35 kolom
+- Processed training-ready dataset: 1,678 baris x 35 kolom
+- Processed non-tech dataset: 1,395 baris x 32 kolom
 - Raw resume dataset: 100,000 baris x 8 kolom
 - Processed resume dataset: 69,929 baris x 7 kolom
 
@@ -113,19 +113,25 @@ Penyusutan resume dari 100,000 ke 69,929 dipengaruhi oleh:
 ## 7. Kualitas Dataset Final
 
 ### 7.1 indotech_job_cleaned.csv
-- Shape: 1,679 x 34
+- Shape: 1,679 x 35
 - Missing values: 0
 - Duplicate rows: 0
 - Status: seluruh row `ACTIVE`
 
 ### 7.2 indotech_job_train.csv
-- Shape: 1,678 x 34
+- Shape: 1,678 x 35
 - Seluruh row memenuhi quality gate training (`is_train_ready = 1`)
 
 ### 7.3 techtalent_profile_cleaned.csv
 - Shape: 69,929 x 7
 - Missing values: 0
 - Duplicate rows: 0
+
+### 7.4 indotech_nontech.csv
+- Shape: 1,395 x 32
+- Missing values: 1,905
+- Duplicate rows: 0
+- Status: dataset referensi/non-tech, bukan target utama quality gate training
 
 ---
 

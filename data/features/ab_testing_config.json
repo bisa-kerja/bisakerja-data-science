@@ -40,7 +40,7 @@
   "output_paths": {
     "ab_candidate_assignments": "data\\features\\ab_testing_candidate_assignments.csv",
     "ab_summary": "data\\features\\ab_testing_summary.csv",
-    "ab_config": "data\\features\\phase1_ab_testing_config.json"
+    "ab_config": "data\\features\\ab_testing_config.json"
   },
   "important_note": "Offline proxy metrics are not a substitute for real randomized production event logs."
 }

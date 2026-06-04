@@ -8,8 +8,8 @@
     "job_nontech_reference": "data\\processed\\indotech_nontech.csv"
   },
   "output_paths": {
-    "phase0_validation_summary": "data\\features\\phase0_input_validation_summary.csv",
-    "phase0_config": "data\\features\\phase0_config.json"
+    "input_validation_summary": "data\\features\\input_validation_summary.csv",
+    "feature_engineering_config": "data\\features\\feature_engineering_config.json"
   },
   "identifier_columns": {
     "job": [
