@@ -10,12 +10,12 @@
 
 | Dataset | Shape | Missing Values | Duplicate Rows | Keterangan |
 |---|---:|---:|---:|---|
-| indotech_job_cleaned.csv | 1,679 x 34 | 0 | 0 | Lowongan tech aktif untuk analisis utama |
-| indotech_job_train.csv | 1,678 x 34 | 0 | 0 | Subset training-ready (`is_train_ready = 1`) |
-| indotech_nontech.csv | 1,395 x 31 | 1,905 | 0 | Lowongan non-tech hasil pemisahan multi-signal |
+| indotech_job_cleaned.csv | 1,679 x 35 | 0 | 0 | Lowongan tech aktif untuk analisis utama |
+| indotech_job_train.csv | 1,678 x 35 | 0 | 0 | Subset training-ready (`is_train_ready = 1`) |
+| indotech_nontech.csv | 1,395 x 32 | 1,905 | 0 | Lowongan non-tech hasil pemisahan multi-signal |
 | techtalent_profile_cleaned.csv | 69,929 x 7 | 0 | 0 | Profil kandidat tech terstandardisasi |
 | skill_taxonomy_bisakerja_v3.csv | 576 x 4 (usable) | 0 | - | Referensi normalisasi skill |
-| job_role_taxonomy_bisakerja_v3.csv | 119 x 4 | - | - | Referensi normalisasi role |
+| job_role_taxonomy_bisakerja_v3.csv | 119 x 3 | 0 | - | Referensi normalisasi role |
 
 ---
 
@@ -82,6 +82,7 @@ Dataset lowongan kerja tech aktif di Indonesia setelah proses gathering, assessi
 | fit_input_has_requirements | int64 | Flag ada/tidaknya requirement |
 | fit_input_has_skills | int64 | Flag ada/tidaknya skills |
 | description_length_chars | int64 | Panjang deskripsi |
+| req_len | int64 | Panjang `requirement_summary` yang dipakai untuk audit/filter kualitas requirement |
 
 #### Pipeline labels
 | Kolom | Tipe | Deskripsi |
@@ -172,7 +173,6 @@ Tabel referensi standardisasi role pekerjaan.
 | role_raw | string | Bentuk role mentah |
 | role_standard | string | Role standar |
 | role_category | string | Kategori role |
-| notes | string/nullable | Catatan tambahan (opsional) |
 
 ---
 

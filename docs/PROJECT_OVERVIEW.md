@@ -39,9 +39,9 @@ Masalah utama yang ditangani proyek ini adalah keterbatasan visibilitas kuantita
 ## 4. Dataset Scope
 
 ### 4.1 Job datasets
-- indotech_job_cleaned.csv (1,679 x 34)
-- indotech_job_train.csv (1,678 x 34)
-- indotech_nontech.csv (1,395 x 31)
+- indotech_job_cleaned.csv (1,679 x 35)
+- indotech_job_train.csv (1,678 x 35)
+- indotech_nontech.csv (1,395 x 32)
 
 Keterangan:
 - `indotech_job_cleaned.csv` adalah basis utama EDA untuk lowongan tech.

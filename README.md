@@ -36,13 +36,16 @@ This repository contains the cleaned and processed datasets used for Exploratory
 ## Repository Structure
 
 ```
-data_cleaned/
-├── indotech_job_cleaned.csv          # Tech job listings — full EDA & Streamlit dataset
-├── indotech_job_train.csv            # Tech job listings — AI model training subset
-├── indotech_nontech.csv              # Non-tech job listings — reference/negative samples
-├── job_role_taxonomy_bisakerja_v3.csv # Job role normalization mapping table
-├── skill_taxonomy_bisakerja_v3.csv   # Skill normalization and categorization table
-└── techtalent_profile_cleaned.csv    # Candidate profile dataset for model training
+BisaKerja/
+├── data/
+│   ├── raw/                          # Raw source datasets
+│   ├── processed/                    # Cleaned datasets for EDA, dashboard, and modeling readiness
+│   ├── external/                     # Skill and role taxonomy files
+│   └── features/                     # Feature engineering and A/B testing outputs
+├── notebooks/                        # Data wrangling, EDA, and feature engineering notebooks
+├── dashboard/                        # Streamlit dashboard
+├── docs/                             # Project documentation and supporting reports
+└── reports/                          # Additional analysis report sections
 ```
 
 ---
@@ -51,10 +54,10 @@ data_cleaned/
 
 | File | Purpose | Rows | Columns |
 |------|---------|------|---------|
-| `indotech_job_cleaned.csv` | Primary tech job dataset for EDA, visualization, and Streamlit | 698 | 31 |
-| `indotech_job_train.csv` | Filtered training-ready subset for AI model (identical to cleaned in this version) | 698 | 31 |
-| `indotech_nontech.csv` | Non-tech jobs retained for reference and negative sample analysis | 1,201 | 32 |
-| `job_role_taxonomy_bisakerja_v3.csv` | Mapping table: raw role names → standardized role names | 119 | 4 |
+| `indotech_job_cleaned.csv` | Primary tech job dataset for EDA, visualization, and Streamlit | 1,679 | 35 |
+| `indotech_job_train.csv` | Modeling-ready subset filtered by `is_train_ready = 1` | 1,678 | 35 |
+| `indotech_nontech.csv` | Non-tech jobs retained for reference and negative sample analysis | 1,395 | 32 |
+| `job_role_taxonomy_bisakerja_v3.csv` | Mapping table: raw role names → standardized role names | 119 | 3 |
 | `skill_taxonomy_bisakerja_v3.csv` | Mapping table: raw skill aliases → standardized skill names + categories | 576 | 4 (usable) |
 | `techtalent_profile_cleaned.csv` | Candidate profiles with skills, experience, education, and required skills | 69,929 | 7 |
 
@@ -65,12 +68,12 @@ data_cleaned/
 ### IndoTech-Job Dataset (`indotech_job_*`)
 - **Source:** Web-scraped from Indonesian job platforms — Kalibrr, KitaLulus, and Dealls
 - **Collection Period:** April–May 2026
-- **Original Size:** 2,099 rows before cleaning
+- **Original Size:** 3,883 rows before cleaning, using `data/raw/job_listings_dataset_v3.csv` as the latest raw source
 - **Language:** Indonesian (ID) and Mixed (ID + EN)
 
 ### TechTalent-Profile Dataset (`techtalent_profile_cleaned.csv`)
 - **Source:** Synthetic candidate profile dataset
-- **⚠️ Assumption:** Based on profile structure (B.Tech, M.Tech, MBBS education labels prior to remapping), the source data reflects a global/South Asian talent profile distribution. Education labels have been remapped to the Indonesian format (S1, S2, D3) for consistency.
+- ** Assumption:** Based on profile structure (B.Tech, M.Tech, MBBS education labels prior to remapping), the source data reflects a global/South Asian talent profile distribution. Education labels have been remapped to the Indonesian format (S1, S2, D3) for consistency.
 - **Original Size:** 100,000 rows before cleaning
 
 ### Taxonomy Files
@@ -82,11 +85,11 @@ data_cleaned/
 
 | Dataset | Rows | Columns | Missing Values |
 |---------|------|---------|---------------|
-| `indotech_job_cleaned.csv` | 698 | 31 | 0 |
-| `indotech_job_train.csv` | 698 | 31 | 0 |
-| `indotech_nontech.csv` | 1,201 | 32 | ~1,393 (category, salary, date) |
-| `job_role_taxonomy_bisakerja_v3.csv` | 119 | 4 | 103 (notes col, intentional) |
-| `skill_taxonomy_bisakerja_v3.csv` | 576 | 4 | 0 (3 artifact columns excluded) |
+| `indotech_job_cleaned.csv` | 1,679 | 35 | 0 |
+| `indotech_job_train.csv` | 1,678 | 35 | 0 |
+| `indotech_nontech.csv` | 1,395 | 32 | 1,905 |
+| `job_role_taxonomy_bisakerja_v3.csv` | 119 | 3 | 0 |
+| `skill_taxonomy_bisakerja_v3.csv` | 576 | 4 usable | 0 on usable columns; 3 artifact columns excluded |
 | `techtalent_profile_cleaned.csv` | 69,929 | 7 | 0 |
 
 ---
@@ -113,21 +116,22 @@ Identical schema. The `_train` file is the AI-model-ready subset filtered by `is
 
 | Category | Count | % |
 |----------|-------|---|
-| IT & Software | 506 | 72.5% |
-| Data & Analytics | 40 | 5.7% |
-| Product Management | 37 | 5.3% |
-| QA & Testing | 32 | 4.6% |
-| Others (minor) | 83 | 11.9% |
+| IT & Software | 1,016 | 60.5% |
+| Technology | 137 | 8.2% |
+| Sains & Teknologi | 58 | 3.5% |
+| Information Technology & Communications | 53 | 3.2% |
+| Data & Analytics | 47 | 2.8% |
+| Others (minor) | 368 | 21.9% |
 
 **Experience level distribution:**
 
 | Level | Count | % |
 |-------|-------|---|
-| ENTRY_LEVEL | 230 | 33.0% |
-| JUNIOR | 208 | 29.8% |
-| MID_LEVEL | 165 | 23.6% |
-| SENIOR | 66 | 9.5% |
-| LEAD | 29 | 4.2% |
+| ENTRY_LEVEL | 875 | 52.1% |
+| JUNIOR | 316 | 18.8% |
+| MID_LEVEL | 206 | 12.3% |
+| LEAD | 167 | 9.9% |
+| SENIOR | 115 | 6.8% |
 
 ---
 
@@ -169,7 +173,7 @@ Identical schema. The `_train` file is the AI-model-ready subset filtered by `is
 
 ### `job_role_taxonomy_bisakerja_v3.csv`
 
-119 role mappings across 19 role categories including: Software Engineering, Data, AI/ML, Quality Assurance, Design, Management, DevOps, Security, and IT Operations.
+119 role mappings across role categories including Software Engineering, Data, AI/ML, Quality Assurance, Design, Management, DevOps, Security, and IT Operations.
 
 ---
 
@@ -193,7 +197,7 @@ Identical schema. The `_train` file is the AI-model-ready subset filtered by `is
 
 ## Data Cleaning Summary
 
-The following cleaning steps were applied to produce the files in this folder. All cleaning was performed in `notebook.ipynb`.
+The following cleaning steps were applied to produce the files in this repository. The formal cleaning flow is documented in `notebooks/data_wrangling.ipynb` and summarized in `DATA_WRANGLING.md`.
 
 ### `indotech_job_cleaned.csv`
 
@@ -201,18 +205,18 @@ The following cleaning steps were applied to produce the files in this folder. A
 |------|--------|--------------|
 | Fix 1 | Removed `EXPIRED` status and `UNKNOWN` language signal entries | −5 rows |
 | Fix 2 | Deduplicated by `job_id`, then by `title + company_name` (kept newest) | −51 rows |
-| Fix 3 | Stripped all HTML tags from `description` and `requirement_summary` using BeautifulSoup | 698 rows cleaned |
+| Fix 3 | Stripped all HTML tags from `description` and `requirement_summary` using BeautifulSoup | 1,679 tech rows cleaned |
 | Fix 4 | Applied `CATEGORY_MAPPING` (75+ entries) to unify 204 category variants into standardized names | All rows |
-| Fix 4 | Multi-signal tech detection: `is_tech = is_tech_cat OR is_tech_title`; non-tech rows saved separately | 1,201 rows separated |
+| Fix 4 | Multi-signal tech detection: `is_tech = is_tech_cat OR is_tech_title OR is_tech_skills`; non-tech rows saved separately | 1,395 rows separated |
 | Fix 4b | Inferred `category` from `normalized_title` for 33 rows where category remained null after mapping | 33 rows filled |
 | Fix 5 | Standardized `province` names (e.g., `Daerah Khusus Ibukota Jakarta` → `DKI Jakarta`) | ~10 mappings |
 | Fix 6 | Flagged salary availability (`has_salary_info`); replaced `salary_min = 1` with 0; filled null salary with 0 | ~399 rows |
 | Fix 7 | Parsed `source_posted_at` to datetime; filled nulls with median date | ~285 rows |
 | Fix 8 | Standardized `skills_top_10_names` separator from pipe `\|` to comma `,` → stored in `skills_clean` | All rows |
 | Fix 9 | Removed rows where `requirement_summary` < 50 characters | ~18 rows |
-| Fix 10 | Labeled `is_train_ready = 1` for rows meeting quality gate: `fit_input_quality_score ≥ 60`, `skills_count_total ≥ 1`, `description_length_chars ≥ 100` | 698 flagged |
+| Fix 10 | Labeled `is_train_ready = 1` for rows meeting quality gate: `fit_input_quality_score ≥ 60`, `skills_count_total ≥ 1`, `description_length_chars ≥ 100` | 1,678 flagged |
 
-**Raw → Cleaned:** 2,099 → 698 tech rows + 1,201 non-tech rows
+**Raw → Cleaned:** 3,883 → 1,679 tech rows + 1,395 non-tech rows
 
 ### `techtalent_profile_cleaned.csv`
 
@@ -247,15 +251,15 @@ The following cleaning steps were applied to produce the files in this folder. A
 
 | # | Limitation | Affected Dataset | Impact |
 |---|-----------|-----------------|--------|
-| 1 | **Salary non-disclosure is high** — 57.2% of tech jobs have `salary_min = 0` (not disclosed) | `indotech_job_cleaned` | Salary prediction models will have limited coverage |
-| 2 | **Category imbalance** — IT & Software dominates at 72.5%; rare categories have <10 rows | `indotech_job_cleaned` | Models may underperform for minority categories |
-| 3 | **Geographic concentration** — 55.8% of jobs are in DKI Jakarta / Jakarta Raya | `indotech_job_cleaned` | Results may not generalize well to other Indonesian regions |
+| 1 | **Salary non-disclosure is high** — 37.4% of tech jobs have explicit salary information | `indotech_job_cleaned` | Salary prediction models will have limited coverage |
+| 2 | **Category imbalance** — IT & Software remains the largest category | `indotech_job_cleaned` | Models may underperform for minority categories |
+| 3 | **Work type imbalance** — onsite jobs dominate the dataset | `indotech_job_cleaned` | Remote/hybrid conclusions need careful interpretation |
 | 4 | **Temporal snapshot** — Data collected in April–May 2026; skill demand may shift | `indotech_job_cleaned` | Requires periodic re-scraping for production deployment |
 | 5 | **Synthetic resume dataset** — `techtalent_profile_cleaned` is synthetically generated; does not reflect actual Indonesian candidate distributions | `techtalent_profile_cleaned` | Matching model trained on this data may not generalize to real resumes |
-| 6 | **Non-tech category null rate** — 64.5% of non-tech rows have null `category` | `indotech_nontech` | Limits usability of non-tech data for category-level analysis |
+| 6 | **Non-tech missing values** — non-tech data still contains 1,905 missing values | `indotech_nontech` | Limits usability of non-tech data for category-level analysis |
 | 7 | **Skill taxonomy coverage** — The 576 entries may not cover all emerging or niche tech skills | `skill_taxonomy` | Some skills in job listings may remain unmapped |
 | 8 | **Artifact columns in skill taxonomy** — Three `Unnamed` columns are fully empty CSV artifacts | `skill_taxonomy_bisakerja_v3` | Must be excluded before loading into analysis pipelines |
-| 9 | **`indotech_job_cleaned` = `indotech_job_train`** — Both files are currently identical (all 698 rows meet quality gate) | Both | The train/EDA split provides no additional filtering at this scale |
+| 9 | **`indotech_job_train` is not a train/test split** — It is a modeling-ready subset with 1,678 of 1,679 tech rows | Both | A separate train/validation/test split is still required for formal modeling |
 
 ---
 
